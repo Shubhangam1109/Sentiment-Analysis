@@ -1,0 +1,16 @@
+[build]
+  command = "echo 'Frontend ready for deployment'"
+  publish = "public"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  BACKEND_URL = "https://sentiment-backend.railway.app"
